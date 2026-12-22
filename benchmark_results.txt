@@ -1,0 +1,14 @@
+
+=== C++ MARKET-MAKING PERFORMANCE BENCHMARK ===
+Strategies: 5
+Trials per strategy: 50
+Steps per trial: 1000
+Total trials: 250
+Total simulated steps: 250000
+Total measured runtime (sum): 0.040 seconds
+Throughput: 6181609.302 steps/second
+Mean trial latency: 161.770 us
+Median trial latency: 138.041 us
+P95 trial latency: 267.125 us
+P99 trial latency: 318.666 us
+===============================================
