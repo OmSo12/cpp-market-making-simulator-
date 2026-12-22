@@ -154,3 +154,32 @@ See [model_assumptions.md](model_assumptions.md), [docs/limitations.md](docs/lim
 ## License
 
 No license has been applied. All rights reserved by default unless a license is added explicitly.
+
+
+## C++ performance benchmark
+
+A standalone benchmark is provided in `benchmark.cpp`. It warms up each strategy, then measures 50 trials × 1,000 simulation steps for each of the five strategies using `std::chrono::steady_clock`.
+
+Build and run directly:
+
+```bash
+g++ -std=c++17 -O2 -Wall -Wextra -pedantic benchmark.cpp -o benchmark
+./benchmark
+```
+
+The recorded run and environment are documented in [benchmark_report.md](benchmark_report.md), with the raw terminal output in [benchmark_results.txt](benchmark_results.txt). These are local synthetic-simulator timings, not exchange, broker, network or market latency.
+
+## CMake build and smoke test
+
+The repository now includes a CMake build for the simulator, sensitivity experiment and benchmark:
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+./build/benchmark
+```
+
+The CTest smoke test executes the simulator's built-in assertion checks and baseline run. A GitHub Actions workflow performs the same configure, build and smoke-test sequence on pushes and pull requests.
+
+See [docs/figure_catalog.md](docs/figure_catalog.md) for the strategy comparison and the additional figure types that cannot be derived from the currently stored aggregated outputs.
